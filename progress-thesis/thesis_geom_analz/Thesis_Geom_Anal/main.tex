@@ -1,7 +1,7 @@
 % Created by Joel Sleeba, MSc 2021, Mathematics, IISER Thiruvananthapuram
 % Connect with me at joelsleeba.github.io or github.com/joelsleeba
 \documentclass[13pt]{report}
-\usepackage[margin=0.8in]{geometry} 
+\usepackage[margin=1in]{geometry} 
 \input{config/packages.tex}
 \input{config/options.tex}
 \input{config/colors.tex}
@@ -25,6 +25,20 @@
 \usepackage{tikz}
 \usepackage{comment}
 \usetikzlibrary{shapes,arrows,decorations.pathmorphing,calc}
+\usepackage{fancyhdr}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[LE]{\small\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\nouppercase{\rightmark}}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -163,12 +177,12 @@
 
 
 \begin{document}
-    %\include{00Intro/01_Title.tex}
+    \include{00Intro/01_Title.tex}
     \pagenumbering{roman} \setcounter{page}{2}
-    %\include{00Intro/02_Declaration.tex}
-    %\include{00Intro/03_Certificate.tex}
-    %\include{00Intro/04_Acknowledgement.tex}
-    %\include{00Intro/05_Abstract.tex}
+    \include{00Intro/02_Declaration.tex}
+    \include{00Intro/03_Certificate.tex}
+    \include{00Intro/04_Acknowledgement.tex}
+    \include{00Intro/05_Abstract.tex}
     \include{00Intro/06_ToC-LoF-LoA.tex}
 
     \pagenumbering{arabic} \setcounter{page}{1}

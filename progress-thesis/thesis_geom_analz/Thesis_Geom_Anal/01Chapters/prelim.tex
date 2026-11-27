@@ -1,103 +1,5 @@
 % TeX root = ../main.tex
 
-\chapter*{Introduction}
-\label{chap:introduction}
-
-\section*{Motivating the problem}
-
-A basic problem for vector fields is to decompose a given field into
-simpler components. The classical example is the \emph{Helmholtz
-decomposition}: on a suitable domain, a vector field splits into an
-irrotational part and a solenoidal part. In $\bbR^3$ this reads
-\[
-    F = \nabla\varphi + \nabla\times A,
-\]
-with $\varphi$ a scalar potential and $A$ a vector potential. The
-gradient term is curl-free and the curl term is divergence-free. Such
-decompositions are used throughout fluid mechanics, electromagnetism,
-and the theory of partial differential equations; see
-\cite{CantarellaDeTurckGluck2002,Temam1977}.
-\\\\ The form of the decomposition depends on the domain, and in particular
-on its topology. On domains of simple topology it suffices to use a
-gradient and a curl term. On general domains there are fields that are
-simultaneously curl-free and divergence-free, and these cannot be
-produced by either term. Such fields are harmonic, and their existence
-is governed by the topology of the domain.
-
-The flat torus $\mathbb{T}^n$ illustrates the point. The constant
-vector fields on $\mathbb{T}^n$ are both curl-free and divergence-free,
-but a nonzero constant field is not the gradient of a periodic
-function. Hence the space of harmonic fields is nontrivial, and a
-decomposition into a gradient and a curl term alone cannot be complete.
-\\\\ In the language of differential forms the picture is as follows. A
-$k$-form $\omega$ is \emph{exact} if $\omega=d\alpha$ for some
-$(k-1)$-form $\alpha$, and \emph{coexact} if $\omega=\delta\beta$ for
-some $(k+1)$-form $\beta$, where $\delta$ is the codifferential. It is
-\emph{harmonic} if it lies in the kernel of the Hodge Laplacian
-\[
-    \Delta_H := d\delta+\delta d .
-\]
-On a compact Riemannian manifold $M$ without boundary, the Hodge
-decomposition theorem states that every smooth $k$-form splits
-orthogonally as
-\[
-    \Omega^k(M)
-    =
-    d\Omega^{k-1}(M)
-    \oplus
-    \delta\Omega^{k+1}(M)
-    \oplus
-    \mathcal{H}^k(M),
-    \qquad
-    \mathcal{H}^k(M)
-    :=
-    \{\omega\in\Omega^k(M):\Delta_H\omega=0\}.
-\]
-The space $\mathcal{H}^k(M)$ is finite-dimensional and is isomorphic
-to the de Rham cohomology group $H^k_{\mathrm{dR}}(M)$; equivalently,
-every de Rham class has a unique harmonic representative. This ties
-the topology of $M$ to the kernel of an elliptic operator; see
-\cite{Hodge1952,Warner1983,BottTu1982}.
-
-The existence of harmonic representatives is therefore both a
-topological and an analytic statement, and its proof requires
-existence, uniqueness, and regularity for solutions of an elliptic
-equation. This leads naturally to the study of the Hodge Laplacian on
-Sobolev spaces of forms.
-\\\\The aim of this work is to establish the Hodge--Morrey decomposition
-of differential forms on bounded domains, together with the analytic
-framework needed for the decomposition and regularity. We shall take up this endeavor in the following steps:
-
-\begin{itemize}
-    \item[--] \emph{The calculus of smooth forms}, together with its boundary
-    calculus. This supplies the algebraic identities (wedge, interior
-    product, Hodge star, \(d\), \(\delta\)) and, more importantly, the
-    integration-by-parts formula that relates \(d\) and \(\delta\) through
-    a boundary term. 
-    \item[--] \emph{Sobolev spaces of forms}, together with the trace theory
-    for the tangential and normal boundary conditions. This supplies the
-    function space in which the variational problem is posed, and it
-    supplies the density theorem that transfers the identities of the
-    first stage from \(C^\infty\) forms to \(W^{1,2}\) forms.
-    \item[--] \emph{The Gaffney inequality} which states that every differential form $\omega$ satisfying either
-the vanishing tangential or normal boundary condition on $\partial\Omega$
-obeys
-\[
-    \|\omega\|_{W^{1,2}(\Omega)}^2
-    \leq C\left(
-        \|d\omega\|_{L^2(\Omega)}^2
-        +\|\delta\omega\|_{L^2(\Omega)}^2
-        +\|\omega\|_{L^2(\Omega)}^2
-    \right),
-\]
-for some constant $C>0$ independent of $\omega$. This is the inequality that gives us compactness: it says that the graph norm of \((d,\delta)\) controls the
-    full \(W^{1,2}\) norm, and hence that the quadratic form
-    \(\|d\omega\|^2+\|\delta\omega\|^2+\|\omega\|^2\) is coercive on the
-    boundary-conditioned Sobolev spaces.
-    \item[--] \emph{Compactness and weak compactness}. The Gaffney, along with the Rellich--Kondarachov theorem gives us the required compactness which gives existence of minimizers for the variational
-    problem (Eberlein--\v{S}mulian).
-\end{itemize}
-
 
 \chapter{Exterior forms and exterior algebra}
 
@@ -351,7 +253,7 @@ Since $I_{\hat i \hat j}=i_1<i_2<\cdots<i_{r-1}<i_{r+1}<\cdots<i_{s-1}<i_{s+1}<\
 Let 
 $\omega \in \{\Omega;\Lambda^k(T\Omega)\}$ be a $k-$form given by (see \ref{index_notation}) $$\omega_p \equiv \sum_{I \in \mathscr T_k} \omega^I_p dx_p^I  $$    
 
-$d:\{\Omega;\Lambda^k(T\Omega)\}\to \{\Omega;\Lambda^{k+1}\Omega\}$ is the function given by (formally)
+$d:\{\Omega;\Lambda^k\}\to \{\Omega;\Lambda^{k+1}\}$ is the function given by (formally)
 \begin{equation}
 d\omega_p := \big{(} \sum_{i=1}^n \frac{\partial}{\partial x^i}\big{|}_p dx^i_p \big{)} \wedge \omega_p
 \end{equation}
@@ -361,7 +263,7 @@ which is
 \end{equation}
 
 }
-\defn{(An equivalent characterization of the exterior derivative)}{Let $f$ be a $k-$form. We can equivalently write the exterior derivative as \begin{equation}
+\defn{An equivalent characterization of the exterior derivative}{Let $f$ be a $k-$form. We can equivalently write the exterior derivative as \begin{equation}
     df:=\sum_{j=1}^n dx^j \wedge \partial_j f
 \end{equation} where $\partial_j f$ is the $j-$th partial derivative of $f$.}
 \defn{Gradient of a $k-$form}{\label{def:gradient_of_a_k_form}Let $f$ be a $k-$form. We define its \emph{gradient} as the $(k+1)$ tensor $\nabla f$ given by $$\nabla f:= \sum_{j=1}^n dx^j \otimes \partial_j f.$$}
@@ -913,8 +815,7 @@ For every smooth $k$-form $\omega$ on $V$,
 
 \begin{remark}
 \label{rem:pullback-chain-map}
-Proposition~\ref{prop:pullback-commutes-with-d} says that pullback is a
-chain map of the de Rham complex, i.e.\ the diagram
+Proposition~\ref{prop:pullback-commutes-with-d} says that the following diagram
 \[
     \begin{array}{ccc}
         \Omega^k(V) & \xrightarrow{\,F^*\,} & \Omega^k(U) \\[2pt]
@@ -922,7 +823,7 @@ chain map of the de Rham complex, i.e.\ the diagram
         \Omega^{k+1}(V) & \xrightarrow{\,F^*\,} & \Omega^{k+1}(U)
     \end{array}
 \]
-commutes. Together with Proposition~\ref{prop:pullback-wedge}, this makes
+commutes (cf. proposition 14.26 \cite{Lee2012}). Together with Proposition~\ref{prop:pullback-wedge}, this makes
 $F^*$ a homomorphism of differential graded algebras. These are the only
 structural properties of pullback used in the thesis; in
 section~\ref{chap:tangential-normal} the pullback is applied to transfer the
@@ -933,11 +834,11 @@ coordinates.
 The proofs of Propositions~\ref{prop:pullback-1-form}--\ref{prop:pullback-commutes-with-d}
 and Corollary~\ref{cor:change-of-variables-top} are coordinate
 computations using the determinant expansion of a $k$-form on a
-$k$-tuple of vectors. They are reproduced in full in
+$k$-tuple of vectors. They are presented in full in
 Appendix~\ref{app:pullback}.
 
 \section{The Codifferential $\delta$}
-Before we begin with the section on the \emph{codifferential}, we shall recall the Stokes' theorem (see \ref{app:manifold_with_bd} in the appendix for a detailed development and proof):
+Before we begin with the section on the \emph{codifferential}, we shall recall the Stokes' theorem (see \ref{app:manifold_with_bd} in the appendix for a detailed development and proof courtesy of \cite{Taylor2010PDE1}):
 \begin{theorem}
 {\textbf{(Stokes)} Let $M$ be an oriented $n-$dimensional $C^2$ manifold with boundary, and $\beta$ be a $C^1$ class $n-1$ form that is compactly supported on $M$. Then \begin{equation}
     \int_M d\beta=\int_{\partial M}\beta
@@ -1659,8 +1560,7 @@ Indeed, an application of Stokes' theorem, the Gauss--Green formula and the defi
 \end{align*} and we have the result.}
 From the \emph{integration by parts} theorem \ref{thm:integration_by_parts}, we can also give an equivalent characterisation of the spaces
 $W^{1,p}_T(\Omega;\Lambda^k)$ and
-$W^{1,p}_N(\Omega;\Lambda^k)$ (and similarly for the Hölder spaces).
-Indeed, the space $W^{1,p}_T(\Omega;\Lambda^k)$ consists precisely
+$W^{1,p}_N(\Omega;\Lambda^k)$ (and similarly for the Hölder spaces, cf. \cite{CsatoDacorognaKneuss2012}). Indeed, the space $W^{1,p}_T(\Omega;\Lambda^k)$ consists precisely
 of those $f\in W^{1,p}(\Omega;\Lambda^k)$ satisfying
 \[
     \int_\Omega \langle df,\varphi\rangle
@@ -1761,7 +1661,7 @@ This completes the proof.
 
 \chapter{The Hodge-Morrey decomposition in $L^2$}
 
-\subsection{The Gaffney inequality}
+\section{The Gaffney inequality}
 The main result of this section is the following inequality:
 {\color{purple}
 \begin{theorem}[Gaffney inequality]

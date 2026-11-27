@@ -386,7 +386,7 @@ Let $\xi^1,\xi^2,\cdots,\xi^n$ be the co-frame of the orthonormal frame $E_1,E_2
 \end{corollary}
 
 \subsection{The shape operator and principal curvatures}\label{sec:shape_operator}
-This section develops the shape operator and principal curvatures and directions, and will be used in the proof of the Gaffney inequality. Throughout, $\Omega\subset\bbR^n$ is a bounded open $C^2$ set and $\nu$ is the exterior unit normal. Since $\Omega$ is $C^2$, $\nu\in C^1(\partial\Omega;\bbR^n)$, and this is precisely the regularity needed to differentiate $\nu$ along the boundary. (For a merely $C^1$ set, $\nu$ is only continuous and none of what follows makes sense pointwise.)
+This section develops the shape operator and principal curvatures and directions, and will be used in the proof of the Gaffney inequality. Throughout, $\Omega\subset\bbR^n$ is a bounded open $C^2$ set (see \ref{def:Lipshitz_set_Cr_set}) and $\nu$ is the exterior unit normal. Since $\Omega$ is $C^2$, $\nu\in C^1(\partial\Omega;\bbR^n)$, and this is precisely the regularity needed to differentiate $\nu$ along the boundary. (For a merely $C^1$ set, $\nu$ is only continuous and none of what follows makes sense pointwise.)
 
 \defn{Shape operator (Weingarten map)}{For $x\in\partial\Omega$ and $X\in T_x(\partial\Omega)$, define
 \begin{equation}
@@ -776,7 +776,7 @@ Let $T:U\subset \bbR^n \to V\subset \bbR^n$ be a diffeomorphism and $\omega=f(y)
 Therefore, \begin{align}\label{eq:discussion_invariance_pullback_1}
     \int_U T^*\omega &=\int_U T^*(f) T^*(dy^1)\wedge T^*(dy^2)\cdots \wedge T^*(dy^n)
     \nonumber\\ &= \int_U f\circ T(x) \det (J(T)) dx^1\wedge \cdots \wedge dx^n
-    \nonumber \\ &=\int_U f(T(x))dx^1 dx^2 \cdots dx^n
+    \nonumber \\ &=\int_U f(T(x))\det(J(t))dx^1 dx^2 \cdots dx^n
 \end{align}
 Meanwhile, \begin{align}\label{eq:discussion_invariance_pullback_2}
     \int_V \omega:=\int_V f(y)dy^1\wedge \cdots dy^n&=\int_V f(y) dy^1dy^2 \cdots dy^n
@@ -897,7 +897,7 @@ To this end, let $M=\{(x^1,x^2,\cdots,x^n):x^n\leq 0\}$ and hence $\partial M=\{
 
 When $j<n$, we have $$\int_M d\beta:=\int dx^1 dx^2 \widehat{dx^j}\cdots dx^n \int_{-\infty}^{\infty} \frac{\partial b_j(x)}{dx^j} dx^j =0 $$
 
-On the other hand, if $\iota:\partial M\hookrightarrow M$ is the inclusion, we see that $D\iota (v\in T_p(\partial M))\in T_p(\partial M)$. This implies $\iota^*\beta=0$ since $$\iota^* dx^n(v\in T_p(\partial M))=dx^n(D\iota(v))=0$$ since $D\iota (v)\in T_p(\partial M)$.
+On the other hand, if $\iota:\partial M\hookrightarrow M$ is the inclusion, we see that $D\iota (v\in T_p(\partial M))\in T_p(\partial M)$. This implies $\iota^*\beta=0$ since $$\iota^* dx^n(v\in T_p(\partial M))=dx^n(D\iota(v))=0$$ since $D\iota (v)\in T_p(\partial M)$. This gives us the desired result $$\int_{\partial M}\beta:=\int_{\partial M}\imath^*\beta=0.$$
 
 When $j=n$, we have $d\beta=(-1)^{n-1} \partial_n b_n(x) dx^1 \wedge \cdots \wedge dx^n$, while the positively oriented boundary volume form takes the form $(-1)^{n-1} dx^1 \wedge \cdots \wedge dx^{n-1}$(Recall that the boundary orientation form comes from the interior product of the orientation form for $M$ with the outward unit normal). We thus have \begin{align*}\int_M d\beta=(-1)^{n-1}\int dx^1dx^2 \cdots dx^{n-1}\int_{-\infty}^{0} \frac{\partial b_n(x)}{\partial x^n}dx^n&=(-1)^{n-1}\int b_n(x',0)dx'\\&=\int_{\partial M} \beta \end{align*}
 which proves the result.
@@ -911,7 +911,7 @@ which proves the result.
 %%%%%%chapter on MEASURE THEORY, FUNCTIONAL ANAL AND SOBOLEV SPACES%%%%%
 
 \chapter{Appendix: Measure Theory, Functional Analysis and Sobolev Spaces}
-
+What follows will be a systematic collection of several supplementary results from Functional Analysis and Sobolev Spaces that are not directly required for the developments in the present phase of the thesis, but will be useful in the subsequent study of regularity theory. The results are included for completeness. 
 \section{Topological Vector Spaces}
 The following development is loosely based on \cite{RudFA}.
 \defn{Topological Vector Space}{A Vector Space $X$ over $\bbK (\bbR \text{ or }\bbC)$ is a \emph{Topological Vector Space}(TVS, from now on) if it has a topology $\mathscr T_X$ such that:
@@ -1176,7 +1176,7 @@ We now describe a useful basis for the weak* topology on $X^*$.
 
 \end{theorem}
 
-\defn{$L^1_{\mathrm{loc}}(\Omega)$}{The space of all Lebesgue measurable functions $f:\Omega\to \bbR$ that \emph{locally integrable},i.e. functions for which we have for every compact set $K\subset \Omega$ $$\int_K |f(x)|d\mu(x)<\infty $$}
+\defn{$L^1_{\mathrm{loc}}(\Omega)$}{The space of all Lebesgue measurable functions $f:\Omega\to \bbR$ that \emph{locally integrable}, i.e. functions for which we have for every compact set $K\subset \Omega$ $$\int_K |f(x)|d\mu(x)<\infty $$}
 
 Given $f\in L^1_{\mathrm{loc}}(\Omega)$, we define \begin{equation}\label{eq:T_f}
     T_f(\phi):=\int_{\Omega} f(x)\phi(x)d\mu(x) \text{ for all }\phi\in C^{\infty}_c(\Omega)
@@ -1430,6 +1430,7 @@ Fix a compact exhaustion $K_i$ of $\Omega$ and let $p_i(u):=\|u\|_{C^{k,\alpha}(
 %%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%BEHEMOTH SECTION INCOMING ON SOBOLEV SPACES%%%%%%%%%%%%%%%%%%%%
 \section{Sobolev Spaces}\label{app:sobolev}
+
 Throughout, $\Omega\subseteq\bbR^n$ is an open set, $k\geq 1$ is an integer and $1\leq p\leq\infty$ unless stated otherwise. For a multi-index $\alpha=(\alpha_1,\ldots,\alpha_n)$ we write $|\alpha|=\sum_i\alpha_i$ and $\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$. We denote by $C_c^\infty(\Omega)$ the space of \emph{test functions}, and by $p'$ the conjugate exponent, $\frac1p+\frac1{p'}=1$. Much of this section follows \cite{Evans2010} (Chapter 5), \cite{AdamsFournier2003} and \cite{GilbargTrudinger2001} (Chapter 7).
 
 \subsection{Weak derivatives and Sobolev spaces}
@@ -1688,7 +1689,7 @@ W^{1,p}(\Omega) &\hookrightarrow C(\overline\Omega) &\quad& &\quad& \text{for } 
 \subsection{Traces}\label{app:trace}
 We want to define 'boundary values' for functions in Sobolev spaces, so that we can viably tackle boundary value problems. The main obstacle is that, $\partial\Omega$ has Lebesgue measure zero, and hence there is no sense in which we can talk about the \emph{"value"} of an $L^p$ function on $\partial \Omega$. Indeed, this is meaningless for $L^p$ functions, but we can still precisely define a notion of a \emph{boundary value} for \emph{\textbf{Sobolev functions}}. 
 \begin{theorem}
-    (\textbf{Existence of Trace operator}) Let $\Omega$ be open, bounded and smooth, and let $1\\leq p<\infty$. There exists a bounded linear operator $$\mathrm{Tr}:W^{1,p}(\Omega)\to L^p(\partial\Omega)$$ such that $$\mathrm{Tr}u=u|_{\partial\Omega}$$
+    (\textbf{Existence of Trace operator}) Let $\Omega$ be open, bounded and smooth, and let $1\leq p<\infty$. There exists a bounded linear operator $$\mathrm{Tr}:W^{1,p}(\Omega)\to L^p(\partial\Omega)$$ such that $$\mathrm{Tr}u=u|_{\partial\Omega}$$
 whenever $u\in W^{1,p}(\Omega)\cap C^\infty{\overline\Omega}$.
 \end{theorem}
 For any $u\in W^{1,p}(\Omega)$, we call $\mathrm{Tr}u$ as the \emph{zeroth order trace} on the boundary and us usually denoted as $u|_{\partial\Omega}$.
